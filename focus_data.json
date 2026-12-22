@@ -1,0 +1,25 @@
+{
+  "sessions": [
+    {
+      "subject": "math",
+      "technique": "Pomodoro",
+      "material": "math worksheet.pdf",
+      "date": "2026-12-22",
+      "start_time": "14:49:46",
+      "end_time": "14:49:58",
+      "distractions": {
+        "Phone": 1,
+        "Noise": 1,
+        "Thoughts": 1,
+        "Other": 1
+      },
+      "id": "e6d65ed6598c4aeda76ff4102bf74a07",
+      "duration": 11.74,
+      "focus": 80,
+      "understanding": 100,
+      "notes": "jkljlkj"
+    }
+  ],
+  "tasks": [],
+  "goal": 60
+}
