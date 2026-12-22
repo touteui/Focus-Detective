@@ -324,3 +324,81 @@ $("today-label").textContent = new Date().toLocaleDateString("en-US", {weekday:"
 chooseMode("free");
 getData().catch(error => notice(error.message, true));
 setInterval(updateClock, 250);
+
+
+/* =========================
+   OUR TEAM
+========================= */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 24px 0;
+}
+
+.team-card {
+    position: relative;
+    text-align: center;
+    padding: 35px 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 35px rgba(150, 90, 130, 0.13);
+}
+
+.team-avatar {
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8d9ec, #e9ddff);
+    color: #96547f;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.team-card h3 {
+    margin: 12px 0 7px;
+    font-size: 19px;
+}
+
+.team-card p {
+    color: #a17c98;
+    font-size: 13px;
+}
+
+.team-decoration {
+    margin-top: 18px;
+    color: #d5a5c5;
+    font-size: 22px;
+}
+
+.team-message {
+    margin-top: 25px;
+    text-align: center;
+    padding: 35px;
+}
+
+.team-message h3 {
+    margin: 12px 0;
+}
+
+.team-message p {
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
