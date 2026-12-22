@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,6 +20,7 @@
       <button class="nav" data-page="analytics"><span>▥</span> Analytics</button>
       <button class="nav" data-page="techniques"><span>✧</span> Techniques</button>
       <button class="nav" data-page="history"><span>↺</span> Session history</button>
+      <button class="nav" data-page="team"><span>♧</span> Our Team</button>
     </nav>
     <div class="sidebar-bottom">
       <div class="side-note"><span>✦</span><strong>Small steps count.</strong><p>Build your routine at your own pace.</p></div>
@@ -26,26 +28,47 @@
       <small class="local-label"><i></i> Saved on this computer</small>
     </div>
   </aside>
+
   <main>
-    <header class="topbar"><div><div class="eyebrow" id="today-label"></div><h1 id="page-title">Your study space</h1></div><div class="avatar" title="Local study workspace">FD</div></header>
+    <header class="topbar">
+      <div><div class="eyebrow" id="today-label"></div><h1 id="page-title">Your study space</h1></div>
+      <div class="avatar" title="Local study workspace">FD</div>
+    </header>
+
     <div id="notice" role="status" hidden></div>
+
     <section id="dashboard" class="page">
-      <div class="welcome"><div><div class="eyebrow">FOCUS DETECTIVE</div><h2>Make time for<br>what matters.</h2><p>Plan your study, find your focus, and discover the techniques that work for you.</p><button class="primary" data-go="timer">Start a study session <span> →</span></button></div><div class="hero-art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="hero-clock"><span>✦</span><strong>FOCUS</strong><div class="mini-dial"><div></div></div><small>ONE STEP AT A TIME</small></div></div></div>
+      <div class="welcome">
+        <div>
+          <div class="eyebrow">FOCUS DETECTIVE</div>
+          <h2>Make time for<br>what matters.</h2>
+          <p>Plan your study, find your focus, and discover the techniques that work for you.</p>
+          <button class="primary" data-go="timer">Start a study session <span> →</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb one"></div><div class="orb two"></div>
+          <div class="hero-clock"><span>✦</span><strong>FOCUS</strong><div class="mini-dial"><div></div></div><small>ONE STEP AT A TIME</small></div>
+        </div>
+      </div>
+
       <div class="section-title"><h2>Overview</h2><button class="text-button" data-go="analytics">View analytics →</button></div>
       <div class="metrics">
         <article class="metric"><span class="metric-icon lavender">◷</span><label>Total study time</label><strong id="d-total">0m</strong><small>All saved sessions</small></article>
         <article class="metric"><span class="metric-icon pink">✧</span><label>Average focus</label><strong id="d-focus">—</strong><small>Self-reported rating</small></article>
         <article class="metric"><span class="metric-icon green">✓</span><label>Sessions completed</label><strong id="d-count">0</strong><small>Nice work showing up</small></article>
       </div>
+
       <div class="dashboard-grid">
         <article class="card"><div class="card-head"><div><h3>Weekly activity</h3><p>Study time · last 7 days</p></div><span class="chip">Minutes</span></div><div class="bars" id="d-week"></div></article>
         <article class="card goal-card"><div class="card-head"><div><h3>Today's goal</h3><p>Make progress at your own pace</p></div><span class="metric-icon pink">◎</span></div><div class="goal-display"><strong id="goal-progress">0m</strong><span id="goal-target"> / 60m</span></div><div class="progress"><div id="goal-bar"></div></div><p id="goal-message" class="subtle"></p><button class="secondary full" data-go="planner">Edit goal</button></article>
       </div>
+
       <div class="dashboard-grid bottom-grid">
         <article class="card recommendation"><span class="eyebrow">DETECTIVE'S INSIGHT</span><h3 id="tip-title">Try your first session</h3><p id="tip">Your recommendations will appear here.</p><button class="text-button" data-go="techniques">Explore techniques →</button></article>
         <article class="card"><div class="card-head"><div><h3>Study checklist</h3><p id="dashboard-task-count">0 tasks</p></div><button class="text-button" data-go="planner">View all →</button></div><div id="dashboard-tasks"></div></article>
       </div>
     </section>
+
     <section id="timer" class="page" hidden>
       <div class="timer-layout">
         <article class="card timer-card">
@@ -53,9 +76,11 @@
           <div id="setup">
             <div class="segmented" id="mode-picker"><button data-mode="free" class="selected">Stopwatch</button><button data-mode="pomodoro">Pomodoro</button><button data-mode="break">Break</button></div>
             <form id="start-form">
-              <div id="study-fields"><label for="subject">Subject</label><input id="subject" maxlength="80" placeholder="e.g. Chemistry" required>
-              <label for="technique">Study technique</label><select id="technique">{% for name in techniques %}<option>{{ name }}</option>{% endfor %}</select>
-              <label for="material">Study material <span class="optional">Optional</span></label><input type="file" id="material" accept=".pdf,.txt,.png,.jpg,.jpeg,.docx,.pptx"><p class="hint">The file stays on your device; only its name is saved.</p><a id="open-material" class="text-button" target="_blank" rel="noopener" hidden>Open selected material ↗</a></div>
+              <div id="study-fields">
+                <label for="subject">Subject</label><input id="subject" maxlength="80" placeholder="e.g. Chemistry" required>
+                <label for="technique">Study technique</label><select id="technique">{% for name in techniques %}<option>{{ name }}</option>{% endfor %}</select>
+                <label for="material">Study material <span class="optional">Optional</span></label><input type="file" id="material" accept=".pdf,.txt,.png,.jpg,.jpeg,.docx,.pptx"><p class="hint">The file stays on your device; only its name is saved.</p><a id="open-material" class="text-button" target="_blank" rel="noopener" hidden>Open selected material ↗</a>
+              </div>
               <div id="minutes-field" hidden><label for="minutes">Minutes</label><input type="number" id="minutes" min="1" max="120" value="25"></div>
               <button type="submit" class="primary full">Start timer →</button>
             </form>
@@ -77,33 +102,89 @@
           </form>
           <div id="break-done" class="rating-intro" hidden><h3>Break finished</h3><p>Ready whenever you are.</p><button class="primary full" id="new-after-break">Back to timer</button></div>
         </article>
+
         <div class="timer-side">
           <article class="card"><div class="card-head"><div><h3>Distraction detective</h3><p>Log what interrupts your session.</p></div><span class="metric-icon pink">◎</span></div><div class="distraction-grid">{% for item in distractions %}<button class="distraction" data-distraction="{{ item }}" disabled><span>{{ item }}</span><strong>0</strong><small>+ Log</small></button>{% endfor %}</div><p class="hint">Only available during active study time.</p></article>
           <article class="card recommendation"><span class="eyebrow">QUICK TIP</span><h3>Choose one task.</h3><p>Try to focus on one specific goal per session. If you get distracted, log it and get back to your task.</p></article>
         </div>
       </div>
     </section>
+
     <section id="planner" class="page" hidden>
       <div class="dashboard-grid">
         <article class="card"><h3>Your study tasks</h3><p>Break larger assignments into small, manageable steps.</p><form id="task-form" class="inline-form"><input id="task-title" maxlength="120" placeholder="Add a study task" required><button class="primary">Add</button></form><div id="tasks"></div></article>
-        <div class="timer-side"><article class="card"><h3>Daily study goal</h3><p>Pick a realistic amount of time for today.</p><form id="goal-form"><label for="goal-minutes">Minutes per day</label><input type="number" id="goal-minutes" min="1" max="480" required><button class="primary full">Save goal</button></form></article><article class="card"><h3>Focus challenges</h3><p>Optional milestones, based on your saved sessions.</p><div id="challenges"></div></article></div>
+        <div class="timer-side">
+          <article class="card"><h3>Daily study goal</h3><p>Pick a realistic amount of time for today.</p><form id="goal-form"><label for="goal-minutes">Minutes per day</label><input type="number" id="goal-minutes" min="1" max="480" required><button class="primary full">Save goal</button></form></article>
+          <article class="card"><h3>Focus challenges</h3><p>Optional milestones, based on your saved sessions.</p><div id="challenges"></div></article>
+        </div>
       </div>
     </section>
+
     <section id="analytics" class="page" hidden>
-      <div class="metrics"><article class="metric"><span class="metric-icon lavender">◷</span><label>Average session</label><strong id="a-average">0m</strong></article><article class="metric"><span class="metric-icon pink">↗</span><label>Longest session</label><strong id="a-longest">0m</strong></article><article class="metric"><span class="metric-icon green">✦</span><label>Best focus subject</label><strong id="a-best">—</strong></article></div>
+      <div class="metrics">
+        <article class="metric"><span class="metric-icon lavender">◷</span><label>Average session</label><strong id="a-average">0m</strong></article>
+        <article class="metric"><span class="metric-icon pink">↗</span><label>Longest session</label><strong id="a-longest">0m</strong></article>
+        <article class="metric"><span class="metric-icon green">✦</span><label>Best focus subject</label><strong id="a-best">—</strong></article>
+      </div>
       <div class="dashboard-grid"><article class="card"><h3>Last seven days</h3><p>Minutes studied</p><div class="bars" id="a-week"></div></article><article class="card"><h3>Distraction patterns</h3><p>Times logged by category</p><div id="distraction-bars"></div></article></div>
       <article class="card wide-card"><h3>Technique comparison</h3><p>Average self-rated focus per technique. More sessions give a more useful comparison.</p><div id="technique-bars"></div></article>
     </section>
+
     <section id="techniques" class="page" hidden>
       <article class="card recommendation wide-card"><span class="eyebrow">PERSONAL RECOMMENDATION</span><h3 id="tech-tip-title"></h3><p id="tech-tip"></p></article>
       <div class="technique-grid">{% for name, description in techniques.items() %}<article class="card technique"><span class="metric-icon lavender">✧</span><h3>{{ name }}</h3><p>{{ description }}</p><button class="secondary full" data-technique="{{ name }}">Try this technique →</button></article>{% endfor %}</div>
     </section>
+
     <section id="history" class="page" hidden>
       <article class="card"><div class="card-head"><div><h3>Past study sessions</h3><p>Search and review your saved sessions.</p></div><button id="export" class="secondary">Export CSV</button></div><input id="history-search" placeholder="Search subject or technique"><div id="history-list"></div></article>
     </section>
+
+    <!-- OUR TEAM -->
+    <section id="team" class="page" hidden>
+      <div class="welcome team-welcome">
+        <div>
+          <div class="eyebrow">THE PEOPLE BEHIND THE PROJECT</div>
+          <h2>Meet our<br>team.</h2>
+          <p>Three minds, one vision. We believe that better study habits start with understanding yourself.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+          <div class="hero-clock">
+            <span>✦</span>
+            <strong>TOGETHER</strong>
+            <div class="mini-dial"><div></div></div>
+            <small>ONE SHARED VISION</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Meet Our Team</h2>
+        <span class="chip">3 Members</span>
+      </div>
+
+      <div class="team-grid">
+        {% for member in team %}
+        <article class="card team-card">
+          <div class="team-avatar">{{ member.initial }}</div>
+          <span class="eyebrow">FOCUS DETECTIVE TEAM</span>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+          <div class="team-decoration">✦</div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <article class="card team-message">
+        <span class="eyebrow">OUR MISSION</span>
+        <h3>Study smarter, not harder.</h3>
+        <p>Focus Detective was created to help students understand their study habits, recognize distractions, and discover learning strategies that work for them.</p>
+      </article>
+    </section>
+
     <footer>FOCUS DETECTIVE <span>·</span> Your progress belongs to you.</footer>
   </main>
 </div>
 </body>
 </html>
-
